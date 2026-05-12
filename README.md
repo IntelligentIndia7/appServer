@@ -59,6 +59,12 @@ ruff check app tests
 pytest
 ```
 
+Opt-in **live guardrails smoke** (hits `GUARDRAILS_BASE_URL` over HTTP; requires a running guardrails service):
+
+```bash
+GUARDRAILS_LIVE_TEST=1 pytest tests/test_guardrails_live_smoke.py -v
+```
+
 ## External services contract
 
 **Guardrails** `POST {GUARDRAILS_BASE_URL}{GUARDRAILS_CHECK_PATH}`

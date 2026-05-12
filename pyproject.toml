@@ -26,3 +26,6 @@ build-backend = "hatchling.build"
 packages = ["app"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+  "integration: calls real network or external services (opt-in via env vars)",
+]
