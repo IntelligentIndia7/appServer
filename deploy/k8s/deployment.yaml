@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentic-app-server
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: agentic-app-server
+  template:
+    metadata:
+      labels:
+        app: agentic-app-server
+    spec:
+      containers:
+        - name: api
+          image: agentic-app-server:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: agentic-app-server-config
+            - secretRef:
+                name: agentic-app-server-secrets
+                optional: true
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi

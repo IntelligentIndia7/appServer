@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agentic-app-server-config
+data:
+  APP_NAME: "agentic-app-server"
+  REDIS_URL: "redis://redis:6379/0"
+  GUARDRAILS_BASE_URL: "http://guardrails:8081"
+  CORS_ORIGINS: "*"
+  METRICS_PATH: "/metrics"

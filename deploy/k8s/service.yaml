@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: agentic-app-server
+spec:
+  selector:
+    app: agentic-app-server
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000

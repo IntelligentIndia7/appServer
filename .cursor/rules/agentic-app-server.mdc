@@ -1,0 +1,8 @@
+---
+description: Conventions for the agentic FastAPI app server repo
+globs: app/**/*.py, tests/**/*.py
+---
+
+- Prefer `OrchestrationService` for shared chat/telephony flows; avoid duplicating guardrails/langgraph calls in routers.
+- External agent and guardrails code live in other services; extend `app/integrations/*` clients rather than importing foreign graphs here.
+- All new endpoints must include structured logging context (`correlation_id`, `session_id` when known) and respect optional `API_KEY`.
